@@ -41,12 +41,13 @@ const NewsSection = () => {
               initial={{ opacity: 0, y: 40 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.6 }}
-              className="group cursor-pointer"
+              className="group"
             >
               <div className="overflow-hidden aspect-[4/3] mb-6">
                 <img
                   src={item.image}
                   alt={item.title}
+                  loading="lazy"
                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
                 />
               </div>
@@ -55,9 +56,6 @@ const NewsSection = () => {
                 {item.title}
               </h3>
               <p className="text-muted-foreground text-sm leading-relaxed">{item.excerpt}</p>
-              <span className="inline-block mt-4 text-primary text-xs uppercase tracking-[0.2em] border-b border-primary pb-1 group-hover:tracking-[0.3em] transition-all">
-                Read More
-              </span>
             </motion.article>
           ))}
         </div>

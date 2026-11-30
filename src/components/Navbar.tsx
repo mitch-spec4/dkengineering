@@ -96,7 +96,7 @@ const Navbar = () => {
           </a>
         </div>
 
-        <button onClick={() => setOpen(!open)} className="lg:hidden text-foreground">
+        <button onClick={() => setOpen(!open)} className="lg:hidden text-foreground" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>

@@ -1,8 +1,9 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
+import { FOUNDED_YEAR, yearsInBusiness } from "@/config/site";
 
 const stats = [
-  { target: 35, suffix: "+", label: "YEARS IN BUSINESS", desc: "Established 1986" },
+  { target: yearsInBusiness(), suffix: "", label: "YEARS IN BUSINESS", desc: `Established ${FOUNDED_YEAR}` },
   { target: 500, suffix: "+", label: "INSTALLATIONS", desc: "Across East Africa" },
   { target: 100, suffix: "+", label: "HAPPY CLIENTS", desc: "Industries & institutions" },
   { target: 10, suffix: "+", label: "COUNTRIES SERVED", desc: "Regional presence" },

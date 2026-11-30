@@ -44,7 +44,7 @@ const HeroSection = () => {
       <div className="relative z-10 h-full flex flex-col justify-end max-w-[1600px] mx-auto px-6 md:px-12 pb-20">
         <div className="flex items-center gap-4 mb-8">
           {slides.map((_, i) => (
-            <button key={i} onClick={() => setIdx(i)} className="flex items-center gap-2 group">
+            <button key={i} onClick={() => setIdx(i)} className="flex items-center gap-2 group" aria-label={`Show slide ${i + 1}`}>
               <span className={`font-body text-sm ${i === idx ? "text-primary" : "text-muted-foreground"}`}>
                 0{i + 1}
               </span>

@@ -1,73 +1,50 @@
-# Welcome to your Lovable project
+# DK Engineering website
 
-## Project info
+Company website and spare-parts shop for DK Engineering Co Ltd, Nairobi.
+Built with React, Vite, TypeScript and Tailwind CSS.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Editing business details
 
-## How can I edit this code?
+Phone numbers, email, WhatsApp number, address, map link and social media links
+all live in one file: `src/config/site.ts`. Change them there and the whole site updates.
+Social links with an empty URL are hidden.
 
-There are several ways of editing your application.
+## Running locally
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js 20 or newer.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev      # http://localhost:8080
+npm run build    # production build into dist/
+npm run preview  # preview the production build
 ```
 
-**Edit a file directly in GitHub**
+## Deploying
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+Any static host works (Vercel, Netlify, Cloudflare Pages).
 
-**Use GitHub Codespaces**
+- Build command: `npm run build`
+- Output directory: `dist`
+- `vercel.json` (Vercel) and `public/_redirects` (Netlify / Cloudflare Pages) make
+  page links like `/shop` and `/privacy` work when opened directly or refreshed.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Inquiry form
 
-## What technologies are used for this project?
+The contact form delivers to your inbox through [Web3Forms](https://web3forms.com) (free).
+Sign up with the email that should receive inquiries, then add the access key as an
+environment variable in your hosting provider's settings:
 
-This project is built with:
+```
+VITE_WEB3FORMS_KEY=your-access-key
+```
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+Redeploy after adding it. Without the key, the form falls back to opening the visitor's
+email app, and the "Send via WhatsApp" button always works.
 
-## How can I deploy this project?
+### After the domain is live
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+- In `index.html`, change `og:image` and `twitter:image` to the full URL
+  (e.g. `https://your-domain/og-image.jpg`) so link previews show on WhatsApp/Facebook.
+- Add a `public/sitemap.xml` and register the site in Google Search Console.
+- Claim the business on Google Business Profile.

@@ -1,6 +1,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import aboutImg from "@/assets/about-us.jpg";
+import { FOUNDED_YEAR, yearsInBusiness } from "@/config/site";
 
 const AboutSection = () => {
   const ref = useRef(null);
@@ -36,10 +37,10 @@ const AboutSection = () => {
 
             <div className="grid grid-cols-2 gap-8 mt-12">
               {[
-                { val: "35+", label: "Years in Africa" },
-                { val: "500+", label: "African Clients" },
+                { val: String(yearsInBusiness()), label: "Years in Africa" },
+                { val: "500+", label: "Installations" },
                 { val: "10+", label: "Countries Served" },
-                { val: "1986", label: "Founded in Nairobi" },
+                { val: String(FOUNDED_YEAR), label: "Founded in Nairobi" },
               ].map((s, i) => (
                 <motion.div
                   key={s.label}
@@ -62,10 +63,10 @@ const AboutSection = () => {
             className="relative"
           >
             <div className="overflow-hidden">
-              <img src={aboutImg} alt="DK Engineering Team" loading="lazy" className="w-full h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-700" />
+              <img src={aboutImg} alt="DK Engineering Team" loading="lazy" className="w-full h-[400px] md:h-[600px] object-cover grayscale hover:grayscale-0 transition-all duration-700" />
             </div>
             <p className="text-muted-foreground text-base leading-relaxed mt-8">
-              Born in Nairobi in 1986, DK Engineering has grown into East Africa's most trusted partner for food processing 
+              Born in Nairobi in {FOUNDED_YEAR}, DK Engineering has grown into East Africa's most trusted partner for food processing 
               equipment. From the highlands of Kenya to the shores of Tanzania, we've equipped hundreds of bakeries, 
               restaurants, juice factories, and commercial kitchens — empowering African entrepreneurs to feed their communities.
             </p>

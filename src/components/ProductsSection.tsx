@@ -1,5 +1,6 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { mailtoLink, whatsappLink } from "@/config/site";
 import { ChefHat, UtensilsCrossed, Apple, Soup, GlassWater, ArrowRight, ArrowLeft, X } from "lucide-react";
 import productBakery from "@/assets/product-bakery.jpg";
 import productRestaurant from "@/assets/product-restaurant.jpg";
@@ -100,6 +101,17 @@ const ProductsSection = () => {
 		setSelectedIdx((p) => (p !== null ? (p - 1 + items.length) % items.length : null));
 	const goNext = () => setSelectedIdx((p) => (p !== null ? (p + 1) % items.length : null));
 
+	useEffect(() => {
+		if (selectedIdx === null) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setSelectedIdx(null);
+			if (e.key === "ArrowLeft") goPrev();
+			if (e.key === "ArrowRight") goNext();
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	}, [selectedIdx]);
+
 	return (
 		<>
 			<section id="products" ref={ref} className="section-padding section-alt">
@@ -149,6 +161,9 @@ const ProductsSection = () => {
 								onMouseEnter={() => setHoveredIdx(i)}
 								onMouseLeave={() => setHoveredIdx(null)}
 								onClick={() => setSelectedIdx(i)}
+								onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setSelectedIdx(i))}
+								role="button"
+								tabIndex={0}
 							>
 								<span className="font-heading text-2xl text-muted-foreground group-hover:text-primary transition-colors">
 									{item.num}
@@ -241,32 +256,35 @@ const ProductsSection = () => {
 						className="fixed inset-0 z-[100] bg-background/95 backdrop-blur-sm overflow-y-auto"
 						onClick={() => setSelectedIdx(null)}
 					>
-						{/* <button
+						<button
+							aria-label="Close"
 							className="fixed top-4 right-4 md:top-6 md:right-6 w-10 h-10 md:w-12 md:h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all z-[110]"
 							onClick={() => setSelectedIdx(null)}
 						>
 							<X className="w-5 h-5 text-foreground" />
-						</button> */}
+						</button>
 
 						{/* Prev / Next arrows */}
-						{/* <button
-							className="fixed left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all z-[110]"
+						<button
+							aria-label="Previous category"
+							className="hidden md:flex fixed left-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all z-[110]"
 							onClick={(e) => {
 								e.stopPropagation();
 								goPrev();
 							}}
 						>
 							<ArrowLeft className="w-5 h-5 text-foreground" />
-						</button> */}
-						{/* <button
-							className="fixed right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all z-[110]"
+						</button>
+						<button
+							aria-label="Next category"
+							className="hidden md:flex fixed right-4 top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all z-[110]"
 							onClick={(e) => {
 								e.stopPropagation();
 								goNext();
 							}}
 						>
 							<ArrowRight className="w-5 h-5 text-foreground" />
-						</button> */}
+						</button>
 
 						<motion.div
 							key={selectedIdx}
@@ -339,13 +357,23 @@ const ProductsSection = () => {
 								))}
 							</div>
 
-							<a
-								href={`mailto:michchore@gmail.com?subject=Inquiry: ${items[selectedIdx].title}&body=I would like to inquire about your ${items[selectedIdx].title.toLowerCase()} range.`}
-								className="inline-flex items-center gap-3 border border-primary text-primary px-6 py-3 text-xs uppercase tracking-[0.2em] hover:bg-primary hover:text-primary-foreground transition-all duration-300"
-							>
-								Request a Quote{" "}
-								<ArrowRight className="w-4 h-4" />
-							</a>
+							<div className="flex flex-wrap gap-3">
+								<a
+									href={mailtoLink(`Inquiry: ${items[selectedIdx].title}`, `I would like to inquire about your ${items[selectedIdx].title.toLowerCase()} range.`)}
+									className="inline-flex items-center gap-3 border border-primary text-primary px-6 py-3 text-xs uppercase tracking-[0.2em] hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+								>
+									Request a Quote{" "}
+									<ArrowRight className="w-4 h-4" />
+								</a>
+								<a
+									href={whatsappLink(`Hi DK Engineering, I'd like a quote for your ${items[selectedIdx].title.toLowerCase()} range.`)}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="inline-flex items-center gap-3 bg-[#25D366] text-white px-6 py-3 text-xs uppercase tracking-[0.2em] hover:brightness-110 transition-all duration-300"
+								>
+									Quote via WhatsApp
+								</a>
+							</div>
 						</motion.div>
 					</motion.div>
 				)}

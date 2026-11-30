@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingCart, ArrowLeft, Search, Filter, X, MessageCircle, Mail, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
+import { site, whatsappLink, mailtoLink } from "@/config/site";
 import Navbar from "@/components/Navbar";
 import FooterSection from "@/components/FooterSection";
 import FloatingButtons from "@/components/FloatingButtons";
@@ -40,6 +41,13 @@ const Shop = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [sortBy, setSortBy] = useState<"name" | "price-low" | "price-high">("name");
   const [selectedPart, setSelectedPart] = useState<typeof spareParts[0] | null>(null);
+
+  useEffect(() => {
+    if (!selectedPart) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setSelectedPart(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedPart]);
 
   const filtered = useMemo(() => {
     let result = spareParts;
@@ -84,6 +92,7 @@ const Shop = () => {
               <input
                 type="text"
                 placeholder="Search spare parts..."
+                aria-label="Search spare parts"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="w-full bg-transparent border border-border pl-11 pr-5 py-3 text-foreground text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors"
@@ -92,6 +101,7 @@ const Shop = () => {
             <div className="flex items-center gap-2">
               <Filter className="w-4 h-4 text-muted-foreground" />
               <select
+                aria-label="Sort products"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as typeof sortBy)}
                 className="bg-transparent border border-border px-4 py-3 text-foreground text-xs uppercase tracking-wider focus:border-primary focus:outline-none transition-colors"
@@ -134,6 +144,10 @@ const Shop = () => {
                 transition={{ delay: i * 0.03, duration: 0.4 }}
                 className="group border border-border hover:border-primary transition-all duration-500 cursor-pointer overflow-hidden"
                 onClick={() => setSelectedPart(part)}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setSelectedPart(part))}
+                role="button"
+                tabIndex={0}
+                aria-label={`View ${part.name}`}
               >
                 <div className="relative aspect-square overflow-hidden">
                   <img
@@ -173,7 +187,7 @@ const Shop = () => {
 
           <div className="mt-16 text-center">
             <p className="text-muted-foreground text-sm">
-              Need a specific part? <a href="mailto:michchore@gmail.com" className="text-primary hover:underline">Contact us</a> for custom orders.
+              Need a specific part? <a href={mailtoLink("Spare part request")} className="text-primary hover:underline">Contact us</a> or call <a href={`tel:${site.phones[0].tel}`} className="text-primary hover:underline">{site.phones[0].display}</a> for custom orders.
             </p>
           </div>
         </div>
@@ -192,6 +206,7 @@ const Shop = () => {
             <button
               className="fixed top-4 right-4 md:top-6 md:right-6 w-10 h-10 md:w-12 md:h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all z-[110]"
               onClick={() => setSelectedPart(null)}
+              aria-label="Close"
             >
               <X className="w-5 h-5 text-foreground" />
             </button>
@@ -212,11 +227,12 @@ const Shop = () => {
                   <h2 className="font-heading text-3xl md:text-4xl text-foreground mb-3">{selectedPart.name}</h2>
                   <div className="african-border mb-4" />
                   <p className="text-muted-foreground text-sm leading-relaxed mb-6">{selectedPart.desc}</p>
-                  <span className="font-heading text-3xl text-primary mb-8">KES {selectedPart.price.toLocaleString()}</span>
+                  <span className="font-heading text-3xl text-primary mb-2">KES {selectedPart.price.toLocaleString()}</span>
+                  <p className="text-muted-foreground text-xs mb-8">Prices and availability are confirmed when you order.</p>
 
                   <div className="flex flex-col gap-3">
                     <a
-                      href={`https://wa.me/254722782627?text=${encodeURIComponent(`Hi DK Engineering, I'd like to order: ${selectedPart.name} (KES ${selectedPart.price.toLocaleString()})`)}`}
+                      href={whatsappLink(`Hi DK Engineering, I'd like to order: ${selectedPart.name} (KES ${selectedPart.price.toLocaleString()})`)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center justify-center gap-3 bg-[#25D366] px-6 py-4 text-xs uppercase tracking-[0.2em] text-white hover:brightness-110 transition-all duration-300"
@@ -225,7 +241,7 @@ const Shop = () => {
                       Order via WhatsApp
                     </a>
                     <a
-                      href={`mailto:michchore@gmail.com?subject=Order: ${selectedPart.name}&body=I would like to order: ${selectedPart.name} (KES ${selectedPart.price.toLocaleString()})`}
+                      href={mailtoLink(`Order: ${selectedPart.name}`, `I would like to order: ${selectedPart.name} (KES ${selectedPart.price.toLocaleString()})`)}
                       className="inline-flex items-center justify-center gap-3 border border-primary px-6 py-4 text-xs uppercase tracking-[0.2em] text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
                     >
                       <Mail className="w-4 h-4" />

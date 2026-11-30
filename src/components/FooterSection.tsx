@@ -1,33 +1,9 @@
-import { MapPin, Phone, Mail, ArrowUpRight, Users } from "lucide-react";
-import { useState, useEffect } from "react";
-
-const VISITOR_KEY = "dk_visitor_count";
-const VISITED_KEY = "dk_has_visited";
-
-const socials = [
-  { label: "Facebook", url: "https://www.facebook.com/dkengineering" },
-  { label: "Twitter", url: "https://twitter.com/dkengineering" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/company/dk-engineering" },
-  { label: "Instagram", url: "https://www.instagram.com/dkengineering" },
-];
+import { MapPin, Phone, Mail, ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { site } from "@/config/site";
 
 const FooterSection = () => {
-  const [visitorCount, setVisitorCount] = useState(0);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(VISITOR_KEY);
-    let count = stored ? parseInt(stored, 10) : 1247;
-
-    if (!sessionStorage.getItem(VISITED_KEY)) {
-      count += 1;
-      sessionStorage.setItem(VISITED_KEY, "true");
-      localStorage.setItem(VISITOR_KEY, count.toString());
-    }
-
-    setVisitorCount(count);
-  }, []);
-
-  const mapsUrl = "https://www.google.com/maps/place/DK+Engineering+Co+Ltd/@-1.3197,36.8969,17z";
+  const socials = site.socials.filter((s) => s.url);
 
   return (
     <footer id="contact" className="section-padding border-t border-border">
@@ -41,29 +17,31 @@ const FooterSection = () => {
             </h2>
           </div>
           <div className="flex flex-col justify-end gap-8">
-            <a href="mailto:michchore@gmail.com" className="group flex items-center justify-between border-b border-border pb-4 hover:border-primary transition-colors">
+            <a href={`mailto:${site.email}`} className="group flex items-center justify-between border-b border-border pb-4 hover:border-primary transition-colors">
               <div className="flex items-center gap-4">
                 <Mail className="w-5 h-5 text-primary" />
-                <span className="text-foreground text-lg">michchore@gmail.com</span>
+                <span className="text-foreground text-lg break-all">{site.email}</span>
               </div>
               <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </a>
-            <a href="tel:+254700000000" className="group flex items-center justify-between border-b border-border pb-4 hover:border-primary transition-colors">
-              <div className="flex items-center gap-4">
-                <Phone className="w-5 h-5 text-primary" />
-                <span className="text-foreground text-lg">+254 700 000 000</span>
-              </div>
-              <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
-            </a>
+            {site.phones.map((p) => (
+              <a key={p.tel} href={`tel:${p.tel}`} className="group flex items-center justify-between border-b border-border pb-4 hover:border-primary transition-colors">
+                <div className="flex items-center gap-4">
+                  <Phone className="w-5 h-5 text-primary" />
+                  <span className="text-foreground text-lg">{p.display}</span>
+                </div>
+                <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
+              </a>
+            ))}
             <a
-              href={mapsUrl}
+              href={site.mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="group flex items-center justify-between border-b border-border pb-4 hover:border-primary transition-colors"
             >
               <div className="flex items-center gap-4">
                 <MapPin className="w-5 h-5 text-primary" />
-                <span className="text-foreground text-lg">Embakasi North, Airport Road, Nairobi</span>
+                <span className="text-foreground text-lg">{site.address}</span>
               </div>
               <ArrowUpRight className="w-5 h-5 text-muted-foreground group-hover:text-primary transition-colors" />
             </a>
@@ -85,6 +63,7 @@ const FooterSection = () => {
         </div>
 
         {/* Social links */}
+        {socials.length > 0 && (
         <div className="flex flex-wrap gap-6 mb-12">
           {socials.map(s => (
             <a
@@ -98,17 +77,17 @@ const FooterSection = () => {
             </a>
           ))}
         </div>
+        )}
 
         <div className="flex flex-col md:flex-row items-center justify-between gap-6 pt-8 border-t border-border">
           <span className="font-heading text-2xl text-foreground">
             <span className="text-primary">DK</span> ENGINEERING
           </span>
-          <div className="flex items-center gap-2 text-muted-foreground text-xs tracking-wider">
-            <Users className="w-4 h-4 text-primary" />
-            <span>{visitorCount.toLocaleString()} visitors</span>
-          </div>
-          <p className="text-muted-foreground text-xs tracking-wider">
-            © {new Date().getFullYear()} DK ENGINEERING. ALL RIGHTS RESERVED.
+          <Link to="/privacy" className="text-muted-foreground text-xs uppercase tracking-wider hover:text-primary transition-colors">
+            Privacy Policy
+          </Link>
+          <p className="text-muted-foreground text-xs tracking-wider text-center">
+            © {new Date().getFullYear()} {site.legalName.toUpperCase()}. ALL RIGHTS RESERVED.
           </p>
         </div>
       </div>

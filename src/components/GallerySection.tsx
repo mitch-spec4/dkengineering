@@ -1,6 +1,6 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
-import { useRef, useState } from "react";
-import { X } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import projectBakery from "@/assets/project-bakery.jpg";
 import projectJuice from "@/assets/project-juice.jpg";
 import projectPotato from "@/assets/project-potato.jpg";
@@ -44,6 +44,20 @@ const GallerySection = () => {
 	const [filter, setFilter] = useState("All");
 
 	const filtered = filter === "All" ? gallery : gallery.filter(g => g.cat === filter);
+
+	const step = (dir: number) =>
+		setLightbox((p) => (p === null ? null : (p + dir + filtered.length) % filtered.length));
+
+	useEffect(() => {
+		if (lightbox === null) return;
+		const onKey = (e: KeyboardEvent) => {
+			if (e.key === "Escape") setLightbox(null);
+			if (e.key === "ArrowLeft") step(-1);
+			if (e.key === "ArrowRight") step(1);
+		};
+		window.addEventListener("keydown", onKey);
+		return () => window.removeEventListener("keydown", onKey);
+	});
 
 	return (
 		<>
@@ -97,11 +111,16 @@ const GallerySection = () => {
 								exit={{ opacity: 0, scale: 0.9 }}
 								transition={{ delay: i * 0.05, duration: 0.4 }}
 								onClick={() => setLightbox(i)}
+								onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setLightbox(i))}
+								role="button"
+								tabIndex={0}
+								aria-label={`View ${img.caption}`}
 								className="group relative aspect-square overflow-hidden cursor-pointer"
 							>
 								<img
 									src={img.src}
 									alt={img.caption}
+									loading="lazy"
 									className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
 								/>
 								<div className="absolute inset-0 bg-background/60 group-hover:bg-background/20 transition-colors duration-500" />
@@ -133,13 +152,33 @@ const GallerySection = () => {
 						>
 							<X className="w-6 h-6 text-foreground" />
 						</button>
+						<button
+							className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 border border-border bg-background/60 flex items-center justify-center hover:border-primary transition-colors z-10"
+							onClick={(e) => { e.stopPropagation(); step(-1); }}
+							aria-label="Previous photo"
+						>
+							<ChevronLeft className="w-6 h-6 text-foreground" />
+						</button>
+						<button
+							className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 border border-border bg-background/60 flex items-center justify-center hover:border-primary transition-colors z-10"
+							onClick={(e) => { e.stopPropagation(); step(1); }}
+							aria-label="Next photo"
+						>
+							<ChevronRight className="w-6 h-6 text-foreground" />
+						</button>
 						<motion.div
+							key={lightbox}
 							initial={{ scale: 0.8, opacity: 0 }}
 							animate={{ scale: 1, opacity: 1 }}
 							exit={{ scale: 0.8, opacity: 0 }}
 							className="max-w-5xl max-h-[80vh] relative flex flex-col items-center justify-center"
 							onClick={(e) => e.stopPropagation()}
 						>
+							<img
+								src={filtered[lightbox].src}
+								alt={filtered[lightbox].caption}
+								className="max-w-full max-h-[60vh] object-contain"
+							/>
 							<p className="text-center text-foreground font-heading text-lg mt-4">
 								{filtered[lightbox].caption}
 							</p>

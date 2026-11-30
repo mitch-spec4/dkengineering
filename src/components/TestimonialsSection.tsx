@@ -95,12 +95,14 @@ const TestimonialsSection = () => {
           <div className="flex items-center gap-4 mt-12">
             <button
               onClick={prev}
+              aria-label="Previous testimonial"
               className="w-12 h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all"
             >
               <ChevronLeft className="w-5 h-5 text-muted-foreground" />
             </button>
             <button
               onClick={next}
+              aria-label="Next testimonial"
               className="w-12 h-12 border border-border flex items-center justify-center hover:border-primary hover:bg-primary/10 transition-all"
             >
               <ChevronRight className="w-5 h-5 text-muted-foreground" />

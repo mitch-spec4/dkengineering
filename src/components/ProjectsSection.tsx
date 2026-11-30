@@ -49,6 +49,7 @@ const ProjectsSection = () => {
             >
               <img
                 src={p.image}
+                loading="lazy"
                 alt={p.title}
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
               />
