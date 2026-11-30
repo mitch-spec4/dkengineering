@@ -76,12 +76,6 @@ const Navbar = () => {
               </Link>
             )
           )}
-          <Link
-            to="/shop"
-            className="text-xs uppercase tracking-[0.2em] text-foreground/70 hover:text-primary transition-colors"
-          >
-            Shop
-          </Link>
           <a
             href={isHome ? "#inquiry" : "/#inquiry"}
             onClick={(e) => {
@@ -133,9 +127,6 @@ const Navbar = () => {
                 </Link>
               )
             )}
-            <Link to="/shop" onClick={() => setOpen(false)} className="font-heading text-4xl text-foreground hover:text-primary transition-colors">
-              Shop
-            </Link>
             <a
               href={isHome ? "#inquiry" : "/#inquiry"}
               onClick={(e) => {

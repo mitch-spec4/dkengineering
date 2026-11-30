@@ -35,14 +35,14 @@ const Privacy = () => (
           <p>We only collect information you choose to give us when you:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>send an inquiry through our website form (name, email, phone number and your message);</li>
-            <li>contact us by email, phone or WhatsApp, for example to order spare parts or request a quote.</li>
+            <li>contact us by email, phone or WhatsApp, for example to request a quotation or book a service visit.</li>
           </ul>
           <p>We do not ask for payment details on this website.</p>
         </Section>
 
         <Section title="How we use it">
           <ul className="list-disc pl-5 space-y-1">
-            <li>to reply to your inquiry, prepare quotations and process orders;</li>
+            <li>to reply to your inquiry and prepare quotations;</li>
             <li>to arrange delivery, installation, servicing and warranty support;</li>
             <li>to keep records we are required to keep by law.</li>
           </ul>

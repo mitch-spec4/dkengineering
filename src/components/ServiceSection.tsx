@@ -24,12 +24,12 @@ const services = [
     desc: "Scheduled maintenance programs to maximize equipment lifespan and minimize downtime.",
     image: serviceMaintenance,
   },
-  // {
-  //   icon: Truck,
-  //   title: "SPARE PARTS DELIVERY",
-  //   desc: "Fast delivery of genuine spare parts from our extensive warehouse inventory.",
-  //   image: null,
-  // },
+  {
+    icon: Truck,
+    title: "GENUINE SPARE PARTS",
+    desc: "We source genuine replacement parts for the equipment we supply — mixer blades, heating elements, thermostats, belts, gaskets and control boards.",
+    image: null,
+  },
   {
     icon: HeadphonesIcon,
     title: "24/7 TECHNICAL SUPPORT",

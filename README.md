@@ -1,6 +1,6 @@
 # DK Engineering website
 
-Company website and spare-parts shop for DK Engineering Co Ltd, Nairobi.
+Company portfolio website for DK Engineering Co Ltd, Nairobi.
 Built with React, Vite, TypeScript and Tailwind CSS.
 
 ## Editing business details
@@ -27,7 +27,7 @@ Any static host works (Vercel, Netlify, Cloudflare Pages).
 - Build command: `npm run build`
 - Output directory: `dist`
 - `vercel.json` (Vercel) and `public/_redirects` (Netlify / Cloudflare Pages) make
-  page links like `/shop` and `/privacy` work when opened directly or refreshed.
+  page links like `/privacy` work when opened directly or refreshed.
 
 ### Inquiry form
 
