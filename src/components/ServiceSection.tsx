@@ -24,12 +24,12 @@ const services = [
     desc: "Scheduled maintenance programs to maximize equipment lifespan and minimize downtime.",
     image: serviceMaintenance,
   },
-  // {
-  //   icon: Truck,
-  //   title: "SPARE PARTS DELIVERY",
-  //   desc: "Fast delivery of genuine spare parts from our extensive warehouse inventory.",
-  //   image: null,
-  // },
+  {
+    icon: Truck,
+    title: "GENUINE SPARE PARTS",
+    desc: "We source genuine replacement parts for the equipment we supply — mixer blades, heating elements, thermostats, belts, gaskets and control boards.",
+    image: null,
+  },
   {
     icon: HeadphonesIcon,
     title: "24/7 TECHNICAL SUPPORT",
@@ -93,7 +93,7 @@ const ServiceSection = () => {
               {/* Background image on hover for cards with images */}
               {s.image && (
                 <div className="absolute inset-0 opacity-0 group-hover:opacity-15 transition-opacity duration-700">
-                  <img src={s.image} alt="" className="w-full h-full object-cover" />
+                  <img src={s.image} alt="" loading="lazy" className="w-full h-full object-cover" />
                 </div>
               )}
               <div className="relative z-10">
@@ -124,6 +124,7 @@ const ServiceSection = () => {
             >
               <img
                 src={item.img}
+                loading="lazy"
                 alt={item.label}
                 className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
               />

@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp, MessageCircle } from "lucide-react";
+import { whatsappLink } from "@/config/site";
 
 const FloatingButtons = () => {
   const [showTop, setShowTop] = useState(false);
@@ -29,7 +30,7 @@ const FloatingButtons = () => {
       </AnimatePresence>
 
       <motion.a
-        href="https://wa.me/254722782627?text=Hello%20DK%20Engineering%2C%20I%20have%20an%20inquiry"
+        href={whatsappLink("Hello DK Engineering, I have an inquiry")}
         target="_blank"
         rel="noopener noreferrer"
         initial={{ opacity: 0, scale: 0 }}

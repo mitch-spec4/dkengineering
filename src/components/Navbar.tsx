@@ -76,12 +76,6 @@ const Navbar = () => {
               </Link>
             )
           )}
-          <Link
-            to="/shop"
-            className="text-xs uppercase tracking-[0.2em] text-foreground/70 hover:text-primary transition-colors"
-          >
-            Shop
-          </Link>
           <a
             href={isHome ? "#inquiry" : "/#inquiry"}
             onClick={(e) => {
@@ -96,7 +90,7 @@ const Navbar = () => {
           </a>
         </div>
 
-        <button onClick={() => setOpen(!open)} className="lg:hidden text-foreground">
+        <button onClick={() => setOpen(!open)} className="lg:hidden text-foreground" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
@@ -133,9 +127,6 @@ const Navbar = () => {
                 </Link>
               )
             )}
-            <Link to="/shop" onClick={() => setOpen(false)} className="font-heading text-4xl text-foreground hover:text-primary transition-colors">
-              Shop
-            </Link>
             <a
               href={isHome ? "#inquiry" : "/#inquiry"}
               onClick={(e) => {

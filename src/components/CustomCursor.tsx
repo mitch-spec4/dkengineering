@@ -1,26 +1,39 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const CustomCursor = () => {
   const ring = useRef<HTMLDivElement>(null);
+  const [enabled] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches
+  );
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (!enabled) return;
     const moveCursor = (e: MouseEvent) => {
+      setVisible(true);
       if (ring.current) {
         ring.current.style.left = `${e.clientX}px`;
         ring.current.style.top = `${e.clientY}px`;
       }
     };
+    const hide = () => setVisible(false);
     window.addEventListener("mousemove", moveCursor);
-    return () => window.removeEventListener("mousemove", moveCursor);
-  }, []);
+    document.addEventListener("mouseleave", hide);
+    return () => {
+      window.removeEventListener("mousemove", moveCursor);
+      document.removeEventListener("mouseleave", hide);
+    };
+  }, [enabled]);
 
-  // Hide on touch devices
-  if (typeof window !== "undefined" && "ontouchstart" in window) return null;
+  // Only shown on devices with a real mouse (matches the CSS rule that hides the normal pointer)
+  if (!enabled) return null;
 
   return (
     <div
       ref={ring}
+      aria-hidden="true"
       style={{
+        opacity: visible ? 1 : 0,
         position: "fixed",
         width: "48px",
         height: "48px",

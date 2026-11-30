@@ -1,30 +1,77 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Send, CheckCircle } from "lucide-react";
+import { Send, CheckCircle, MessageCircle, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { mailtoLink, whatsappLink } from "@/config/site";
+
+// Free key from https://web3forms.com — set VITE_WEB3FORMS_KEY in the hosting
+// provider's environment variables so the form delivers straight to your inbox.
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY as string | undefined;
+
+const emptyForm = { name: "", email: "", phone: "", subject: "", message: "" };
 
 const InquirySection = () => {
   const ref = useRef(null);
+  const formRef = useRef<HTMLFormElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-  const [form, setForm] = useState({ name: "", email: "", phone: "", subject: "", message: "" });
+  const [form, setForm] = useState(emptyForm);
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const body = `Name: ${form.name}%0AEmail: ${form.email}%0APhone: ${form.phone}%0ASubject: ${form.subject}%0A%0A${encodeURIComponent(form.message)}`;
-    window.location.href = `mailto:michchore@gmail.com?subject=${encodeURIComponent(form.subject || "Inquiry from DK Engineering Website")}&body=${body}`;
-    
-    setSent(true);
-    toast({
-      title: "Inquiry Ready!",
-      description: "Your email client should open with the inquiry details pre-filled. Just hit send!",
-    });
-    
+  const subject = form.subject || "Inquiry from DK Engineering Website";
+  const summary = () =>
+    `Name: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone}\nSubject: ${subject}\n\n${form.message}`;
+
+  const reset = () => {
     setTimeout(() => {
-      setForm({ name: "", email: "", phone: "", subject: "", message: "" });
+      setForm(emptyForm);
       setSent(false);
-    }, 4000);
+    }, 5000);
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
+    if (!WEB3FORMS_KEY) {
+      window.location.href = mailtoLink(subject, summary());
+      toast({
+        title: "Opening your email app",
+        description: "Your message is pre-filled — press send in your email app to deliver it.",
+      });
+      return;
+    }
+
+    setSending(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `Website inquiry: ${subject}`,
+          from_name: "DK Engineering Website",
+          ...form,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.success) throw new Error(data.message || "Failed");
+      setSent(true);
+      reset();
+    } catch {
+      toast({
+        title: "Message not sent",
+        description: "Something went wrong. Please try WhatsApp or call us instead.",
+        variant: "destructive",
+      });
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const sendWhatsApp = () => {
+    if (!formRef.current?.reportValidity()) return;
+    window.open(whatsappLink(summary()), "_blank", "noopener,noreferrer");
   };
 
   return (
@@ -56,10 +103,11 @@ const InquirySection = () => {
           >
             <CheckCircle className="w-16 h-16 text-primary" />
             <p className="font-heading text-2xl text-foreground">Inquiry Sent!</p>
-            <p className="text-muted-foreground text-sm">Check your email client to complete sending.</p>
+            <p className="text-muted-foreground text-sm">Thank you — our team will get back to you shortly.</p>
           </motion.div>
         ) : (
           <motion.form
+            ref={formRef}
             onSubmit={handleSubmit}
             initial={{ opacity: 0, y: 40 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
@@ -69,6 +117,7 @@ const InquirySection = () => {
             <input
               type="text"
               placeholder="Your Name *"
+              aria-label="Your name"
               required
               maxLength={100}
               value={form.name}
@@ -78,6 +127,7 @@ const InquirySection = () => {
             <input
               type="email"
               placeholder="Email Address *"
+              aria-label="Email address"
               required
               maxLength={255}
               value={form.email}
@@ -87,6 +137,7 @@ const InquirySection = () => {
             <input
               type="tel"
               placeholder="Phone Number"
+              aria-label="Phone number"
               maxLength={20}
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
@@ -95,6 +146,7 @@ const InquirySection = () => {
             <input
               type="text"
               placeholder="Subject"
+              aria-label="Subject"
               maxLength={200}
               value={form.subject}
               onChange={(e) => setForm({ ...form, subject: e.target.value })}
@@ -102,6 +154,7 @@ const InquirySection = () => {
             />
             <textarea
               placeholder="Your Message *"
+              aria-label="Your message"
               required
               maxLength={1000}
               rows={5}
@@ -109,13 +162,22 @@ const InquirySection = () => {
               onChange={(e) => setForm({ ...form, message: e.target.value })}
               className="md:col-span-2 bg-transparent border border-border px-5 py-4 text-foreground text-sm placeholder:text-muted-foreground focus:border-primary focus:outline-none transition-colors resize-none"
             />
-            <div className="md:col-span-2">
+            <div className="md:col-span-2 flex flex-wrap gap-3">
               <button
                 type="submit"
-                className="group inline-flex items-center gap-3 border border-primary px-8 py-4 text-xs uppercase tracking-[0.2em] text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300"
+                disabled={sending}
+                className="group inline-flex items-center gap-3 border border-primary px-8 py-4 text-xs uppercase tracking-[0.2em] text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 disabled:opacity-60"
               >
-                <Send className="w-4 h-4" />
-                Send Inquiry
+                {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4" />}
+                {sending ? "Sending..." : WEB3FORMS_KEY ? "Send Inquiry" : "Send by Email"}
+              </button>
+              <button
+                type="button"
+                onClick={sendWhatsApp}
+                className="inline-flex items-center gap-3 bg-[#25D366] px-8 py-4 text-xs uppercase tracking-[0.2em] text-white hover:brightness-110 transition-all duration-300"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Send via WhatsApp
               </button>
             </div>
           </motion.form>

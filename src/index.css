@@ -56,6 +56,10 @@
   * {
     @apply border-border;
   }
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-background text-foreground;
     font-family: var(--font-body);
@@ -140,9 +144,14 @@
   }
 }
 
-/* Custom cursor */
-* {
-  cursor: none !important;
+/* Custom cursor — only on devices with a real mouse; text fields keep the normal caret */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+  input, textarea, select {
+    cursor: text !important;
+  }
 }
 
 .custom-cursor {
