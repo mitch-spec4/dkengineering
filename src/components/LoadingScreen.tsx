@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { FOUNDED_YEAR } from "@/config/site";
 
 interface LoadingScreenProps {
   onComplete: () => void;
@@ -39,6 +40,15 @@ const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
           className="font-heading text-xl md:text-2xl text-foreground tracking-[0.4em] block mt-2"
         >
           ENGINEERING
+        </motion.span>
+
+        <motion.span
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="text-muted-foreground text-[10px] uppercase tracking-[0.5em] block mt-4"
+        >
+          Since {FOUNDED_YEAR}
         </motion.span>
 
         {/* Loading bar */}

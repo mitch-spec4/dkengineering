@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
+import ThemeToggle from "./ThemeToggle";
 
 const links = [
   { label: "Home", href: "#home", route: "/" },
@@ -45,7 +46,7 @@ const Navbar = () => {
       initial={{ y: 0 }}
       animate={{ y: visible ? 0 : -100 }}
       transition={{ duration: 0.3 }}
-      className="fixed top-0 left-0 right-0 z-50 mix-blend-difference"
+      className="site-nav fixed top-0 left-0 right-0 z-50 mix-blend-difference"
     >
       <div className="max-w-[1600px] mx-auto px-6 md:px-12 flex items-center justify-between h-20">
         <Link to="/" className="font-heading text-3xl tracking-wider text-foreground">
@@ -88,11 +89,15 @@ const Navbar = () => {
           >
             Contact
           </a>
+          <ThemeToggle />
         </div>
 
-        <button onClick={() => setOpen(!open)} className="lg:hidden text-foreground" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        <div className="lg:hidden flex items-center gap-4">
+          <ThemeToggle />
+          <button onClick={() => setOpen(!open)} className="text-foreground" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open}>
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       <AnimatePresence>

@@ -1,10 +1,18 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUp, MessageCircle } from "lucide-react";
+import { ArrowUp, MessageCircle, HelpCircle } from "lucide-react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { whatsappLink } from "@/config/site";
 
 const FloatingButtons = () => {
   const [showTop, setShowTop] = useState(false);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+
+  const goToInquiry = () => {
+    if (pathname === "/") document.getElementById("inquiry")?.scrollIntoView({ behavior: "smooth" });
+    else navigate("/#inquiry");
+  };
 
   useEffect(() => {
     const handleScroll = () => setShowTop(window.scrollY > 400);
@@ -41,6 +49,18 @@ const FloatingButtons = () => {
       >
         <MessageCircle className="w-6 h-6 text-white" />
       </motion.a>
+
+      <motion.button
+        initial={{ opacity: 0, scale: 0 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ delay: 1.2 }}
+        onClick={goToInquiry}
+        className="w-14 h-14 bg-primary flex items-center justify-center shadow-lg shadow-primary/30 hover:scale-110 transition-transform duration-300"
+        aria-label="Send us an inquiry"
+        title="Send us an inquiry"
+      >
+        <HelpCircle className="w-6 h-6 text-white" />
+      </motion.button>
     </div>
   );
 };

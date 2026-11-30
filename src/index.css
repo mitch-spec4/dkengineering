@@ -50,6 +50,47 @@
     --font-heading: 'Bebas Neue', sans-serif;
     --font-body: 'DM Sans', sans-serif;
   }
+  .light {
+    --background: 0 0% 97%;
+    --foreground: 0 0% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 10%;
+
+    --primary: 0 85% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 92%;
+    --secondary-foreground: 0 0% 15%;
+
+    --muted: 0 0% 92%;
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 0 0% 88%;
+    --accent-foreground: 0 0% 10%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 85%;
+    --input: 0 0% 85%;
+    --ring: 0 85% 50%;
+
+    --section-alt: 0 0% 94%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 0 0% 10%;
+    --sidebar-primary: 0 85% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 92%;
+    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-border: 0 0% 85%;
+    --sidebar-ring: 0 85% 50%;
+  }
+
 }
 
 @layer base {
@@ -181,4 +222,21 @@
   z-index: 9998;
   transform: translate(-50%, -50%);
   transition: transform 0.08s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* Google Map: dark styling to match the dark theme */
+:root:not(.light) .dk-map-iframe {
+  border: 0;
+  filter: invert(90%) hue-rotate(180deg) brightness(0.8) contrast(1.2);
+}
+.light .dk-map-iframe {
+  border: 0;
+}
+
+/* Light theme: the colour-inverting header only suits the dark theme */
+.light .site-nav {
+  mix-blend-mode: normal;
+  background: hsl(var(--background) / 0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid hsl(var(--border));
 }
