@@ -1,15 +1,15 @@
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import projectBakery from "@/assets/project-bakery.jpg";
-import projectJuice from "@/assets/project-juice.jpg";
-import projectPotato from "@/assets/project-potato.jpg";
-import heroBakery from "@/assets/hero-bakery.jpg";
+import workSixBurner from "@/assets/work-six-burner-range.jpg";
+import workPizzaOven from "@/assets/work-pizza-oven.jpg";
+import workKettle from "@/assets/work-jacketed-kettle.jpg";
+import workSvebaDahlen from "@/assets/work-sveba-dahlen-ovens.jpg";
 
 const projects = [
-  { image: projectBakery, cat: "Bakery", title: "NYS GILGIL INSTALLATION", size: "large" },
-  { image: projectPotato, cat: "Processing", title: "SWEET POTATO PLANT — MERU", size: "small" },
-  { image: projectJuice, cat: "Juice", title: "UON JUICE PROCESSING", size: "small" },
-  { image: heroBakery, cat: "Bakery", title: "DPL FESTIVE EQUIPMENT", size: "large" },
+  { image: workSixBurner, cat: "Commercial Kitchen", title: "NAIROBI SAFARI CLUB — 6-BURNER RANGE", size: "large" },
+  { image: workPizzaOven, cat: "Fabrication", title: "WOOD-FIRED PIZZA OVEN", size: "small" },
+  { image: workKettle, cat: "Processing", title: "JACKETED MIXING KETTLE", size: "small" },
+  { image: workSvebaDahlen, cat: "Bakery", title: "SVEBA DAHLEN RACK & DECK OVENS", size: "large" },
 ];
 
 const ProjectsSection = () => {
@@ -33,7 +33,7 @@ const ProjectsSection = () => {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           className="font-heading text-5xl md:text-7xl text-foreground mb-20"
         >
-          SELECTED<br />INSTALLATIONS
+          SELECTED<br />WORK
         </motion.h2>
 
         <div className="grid md:grid-cols-2 gap-4">
@@ -44,16 +44,16 @@ const ProjectsSection = () => {
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.7 }}
               className={`group relative overflow-hidden cursor-pointer ${
-                p.size === "large" ? "aspect-[4/3]" : "aspect-square"
+                "aspect-[4/3]"
               }`}
             >
               <img
                 src={p.image}
                 loading="lazy"
                 alt={p.title}
-                className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-1000"
+                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
               />
-              <div className="absolute inset-0 bg-background/60 group-hover:bg-background/30 transition-colors duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-8">
                 <span className="text-primary text-xs uppercase tracking-[0.3em]">{p.cat}</span>
                 <h3 className="font-heading text-2xl md:text-3xl text-foreground mt-2 group-hover:translate-x-2 transition-transform duration-500">

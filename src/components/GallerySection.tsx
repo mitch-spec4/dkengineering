@@ -1,41 +1,24 @@
 import { motion, useInView, AnimatePresence } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
-import projectBakery from "@/assets/project-bakery.jpg";
-import projectJuice from "@/assets/project-juice.jpg";
-import projectPotato from "@/assets/project-potato.jpg";
-import heroBakery from "@/assets/hero-bakery.jpg";
-import heroRestaurant from "@/assets/hero-restaurant.jpg";
-import heroFruit from "@/assets/hero-fruit.jpg";
-import aboutImg from "@/assets/about-us.jpg";
-import productBakery from "@/assets/product-bakery.jpg";
-import productRestaurant from "@/assets/product-restaurant.jpg";
-import productFruit from "@/assets/product-fruit.jpg";
-import productKitchen from "@/assets/product-kitchen.jpg";
-import productJuice from "@/assets/product-juice.jpg";
-import serviceInstallation from "@/assets/service-installation.jpg";
-import serviceMaintenance from "@/assets/service-maintenance.jpg";
-import serviceCalibration from "@/assets/service-calibration.jpg";
+import workSixBurner from "@/assets/work-six-burner-range.jpg";
+import workPizzaOven from "@/assets/work-pizza-oven.jpg";
+import workTwoBurner from "@/assets/work-two-burner-stove.jpg";
+import workSvebaDahlen from "@/assets/work-sveba-dahlen-ovens.jpg";
+import workDistiller from "@/assets/work-distiller.jpg";
+import workKettle from "@/assets/work-jacketed-kettle.jpg";
 
+// Real photos of DK Engineering work. Add new ones here (put the file in src/assets).
 const gallery = [
-	{ src: projectBakery, caption: "NYS Gilgil Bakery Installation", cat: "Installation", description: "A complete bakery setup for NYS Gilgil, featuring modern ovens and equipment." },
-	{ src: productBakery, caption: "Industrial Deck & Rack Ovens", cat: "Bakery", description: "High-capacity ovens suitable for commercial baking operations." },
-	{ src: heroRestaurant, caption: "Commercial Kitchen Setup — Nairobi", cat: "Kitchen", description: "Turnkey kitchen installation for a Nairobi restaurant." },
-	{ src: productRestaurant, caption: "Fast Food Kitchen Equipment", cat: "Kitchen", description: "Efficient and robust equipment for fast food service." },
-	{ src: projectJuice, caption: "UoN Juice Processing Line", cat: "Processing", description: "Juice processing line installed at University of Nairobi." },
-	{ src: productFruit, caption: "Fruit Sorting & Washing Line", cat: "Processing", description: "Automated line for sorting and washing fruits." },
-	{ src: productKitchen, caption: "Hotel Catering Kitchen", cat: "Kitchen", description: "Catering kitchen setup for hotels and large events." },
-	{ src: productJuice, caption: "Juice Filling Production Line", cat: "Processing", description: "Automated juice filling and packaging line." },
-	{ src: serviceInstallation, caption: "Bakery Oven Installation", cat: "Installation", description: "Professional installation of bakery ovens." },
-	{ src: serviceMaintenance, caption: "Equipment Maintenance Service", cat: "Installation", description: "Regular maintenance for optimal equipment performance." },
-	{ src: serviceCalibration, caption: "Control Panel Calibration", cat: "Installation", description: "Precise calibration of control panels for safety and efficiency." },
-	{ src: heroBakery, caption: "Industrial Deck Oven — DPL Festive", cat: "Bakery", description: "Deck oven installation for DPL Festive." },
-	{ src: projectPotato, caption: "Sweet Potato Plant — Meru", cat: "Processing", description: "Processing plant for sweet potatoes in Meru." },
-	{ src: heroFruit, caption: "Fruit Processing Facility Tour", cat: "Processing", description: "A tour of our modern fruit processing facility." },
-	{ src: aboutImg, caption: "DK Engineering Workshop", cat: "Workshop", description: "Our main engineering workshop and team." },
+	{ src: workSixBurner, caption: "6-Burner Gas Range — Nairobi Safari Club", cat: "Kitchen", description: "Heavy-duty stainless steel six-burner gas range with a full-size oven, made by DK Engineering for the Nairobi Safari Club kitchen." },
+	{ src: workPizzaOven, caption: "Wood-Fired Pizza Oven", cat: "Kitchen", description: "Stainless steel wood-fired pizza oven with a stone baking floor, chimney, temperature gauge and wheeled stand." },
+	{ src: workSvebaDahlen, caption: "Sveba Dahlen Rack & Deck Ovens", cat: "Bakery", description: "A Sveba Dahlen rotating rack oven and four-deck oven in a commercial bakery." },
+	{ src: workDistiller, caption: "Stainless Steel Distillation Unit", cat: "Processing", description: "Stainless steel distillation unit with a boiler vessel, vapour pipe and condenser tank." },
+	{ src: workKettle, caption: "Jacketed Mixing Kettle", cat: "Processing", description: "Insulated stainless steel kettle with a motorised mixer and bottom outlet valve, for cooking and mixing food products in bulk." },
+	{ src: workTwoBurner, caption: "Two-Burner Gas Stove", cat: "Kitchen", description: "Stainless steel two-burner LPG stove with a lower shelf — a compact unit for homes and small kitchens." },
 ];
 
-const categories = ["All", "Installation", "Processing", "Kitchen", "Bakery", "Workshop"];
+const categories = ["All", "Kitchen", "Bakery", "Processing"];
 
 const GallerySection = () => {
 	const ref = useRef(null);
@@ -101,7 +84,7 @@ const GallerySection = () => {
 						))}
 					</motion.div>
 
-					<div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+					<div className="grid grid-cols-2 md:grid-cols-3 gap-2">
 						{filtered.map((img, i) => (
 							<motion.div
 								key={`${img.caption}-${i}`}
@@ -121,9 +104,9 @@ const GallerySection = () => {
 									src={img.src}
 									alt={img.caption}
 									loading="lazy"
-									className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700"
+									className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
 								/>
-								<div className="absolute inset-0 bg-background/60 group-hover:bg-background/20 transition-colors duration-500" />
+								<div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 								<div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500">
 									<span className="text-primary text-[10px] uppercase tracking-[0.3em]">{img.cat}</span>
 									<p className="text-foreground text-xs mt-1">{img.caption}</p>
